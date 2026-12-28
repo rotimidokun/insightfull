@@ -8,10 +8,7 @@ export function NavLinks() {
   const pathname = usePathname();
 
   return (
-    <nav
-      aria-label="Main"
-      className="hidden items-center gap-nav-gap py-[clamp(16px,2.2vw,38px)] lg:flex"
-    >
+    <nav aria-label="Main" className="flex items-center gap-7">
       {navLinks.map((link) => {
         const isCurrent = isNavActive(link, pathname);
         return (
@@ -19,9 +16,8 @@ export function NavLinks() {
             key={link.label}
             href={link.href}
             aria-current={isCurrent ? "page" : undefined}
-            style={{ width: link.width }}
-            className={`block text-center font-display text-title uppercase transition-colors duration-300 hover:text-paper ${
-              isCurrent ? "text-paper" : "text-dim"
+            className={`font-display text-base leading-[1.1] font-bold text-paper transition-opacity hover:underline ${
+              isCurrent ? "underline" : "hover:opacity-80"
             }`}
           >
             {link.label}
