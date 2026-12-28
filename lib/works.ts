@@ -467,3 +467,33 @@ export const works: Work[] = [
 export function getWorkBySlug(slug: string): Work | undefined {
   return works.find((work) => work.slug === slug);
 }
+
+/** Exact order from client zip index.html ("Selected work"). */
+export const featuredWorkSlugs: string[] = [
+  "karanta-kids",
+  "larue-projects",
+  "oba-otudeko",
+  "baf-10th-anniversary",
+  "tunji-olowolafe-foundation",
+  "gilgal-strategy",
+];
+
+/** Exact order from client zip work.html ("Work"). */
+export const workPageSlugs: string[] = [
+  "karanta-kids",
+  "tunji-olowolafe-foundation",
+  "larue-projects",
+  "oba-otudeko",
+  "kiksyco",
+  "baf-10th-anniversary",
+  "nengi-omuku",
+  "gilgal-strategy",
+  "kainkain-exhibition",
+  "adekunle-gold-foundation",
+];
+
+export function getOrderedWorks(slugs: string[]): Work[] {
+  return slugs
+    .map((slug) => getWorkBySlug(slug))
+    .filter((work): work is Work => Boolean(work));
+}

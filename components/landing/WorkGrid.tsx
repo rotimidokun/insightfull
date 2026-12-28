@@ -1,6 +1,11 @@
 import Link from "next/link";
 import { WorkCard } from "@/components/landing/WorkCard";
-import { works } from "@/lib/works";
+import {
+  featuredWorkSlugs,
+  getOrderedWorks,
+  workPageSlugs,
+  works,
+} from "@/lib/works";
 
 export function WorkGrid({
   featuredOnly = true,
@@ -9,7 +14,7 @@ export function WorkGrid({
   featuredOnly?: boolean;
   heading?: string;
 }) {
-  const items = featuredOnly ? works.filter((w) => w.featured) : works;
+  const items = getOrderedWorks(featuredOnly ? featuredWorkSlugs : workPageSlugs);
 
   return (
     <section
