@@ -1,51 +1,205 @@
-/**
- * Company page copy — Figma node 127:4661 ("Company").
- * Text is the exact Figma `characters` value (never paraphrased). The big
- * section labels and service titles render uppercase via CSS; bodies render
- * as typed with `whitespace-pre-wrap` to preserve Figma's hard line breaks.
- */
+export type DisciplineItem = {
+  title: string;
+  description: string;
+};
 
-/** "Our story" body — three paragraphs (Inter Bold 25px). */
-export const storyParagraphs = [
-  "We are a design-led creative company built around a network of specialised studios, each with its own focus, united by a shared belief: creativity is infrastructure.",
-  "Insightfull Design Agency builds brand and digital systems. Playground designs and produces experiences. Kọwé explores typography as cultural expression. Full Story develops the stories, language and narratives that give brands meaning. Together, our studios work across strategy, design, storytelling, motion and experience, bringing different disciplines together to create connected, meaningful work.",
-  "We don’t operate within a single discipline. We work across them, combining perspectives and expertise to build brands, shape culture and create things that matter.",
+export type Discipline = {
+  id: string;
+  title: string;
+  items: DisciplineItem[];
+};
+
+export const companyHeadline = [
+  "Culture is our canvas.",
+  "The world is our audience.",
 ];
 
+export const storyParagraphs: string[] = [
+  "Insightfull Creative Company is a design-led creative company. Our focus is clear: shaping culture globally.",
+  "We bring strategy, design, storytelling, type, motion and experience together to help brands say something meaningful and be remembered for it.",
+  "Culture moves when ideas are seen, felt and shared. We create the identities, stories and experiences that carry them further.",
+];
+
+export const disciplines: Discipline[] = [
+  {
+    id: "brand-systems",
+    title: "Brand systems",
+    items: [
+      {
+        title: "Brand strategy",
+        description: "What you stand for and how you show up",
+      },
+      {
+        title: "Visual identity & systems",
+        description: "Logo, colour and type that work together",
+      },
+      {
+        title: "Web design & development",
+        description: "Websites designed and built around your story",
+      },
+      {
+        title: "Product (app) design",
+        description: "Apps shaped around the people using them",
+      },
+      {
+        title: "UI/UX",
+        description: "Clear flows and screens that are easy to use",
+      },
+    ],
+  },
+  {
+    id: "visual-language",
+    title: "Visual language",
+    items: [
+      {
+        title: "Typeface design",
+        description: "Letterforms drawn with a point of view",
+      },
+      {
+        title: "Custom fonts",
+        description: "A font that belongs to your brand alone",
+      },
+      {
+        title: "Typographic systems",
+        description: "Rules that keep every page consistent",
+      },
+      {
+        title: "Experimental typography",
+        description: "Type pushed beyond the expected",
+      },
+      {
+        title: "Cultural type research",
+        description: "Lettering informed by the cultures behind it",
+      },
+    ],
+  },
+  {
+    id: "motion-visuals",
+    title: "Motion visuals",
+    items: [
+      {
+        title: "Motion graphics",
+        description: "Brand graphics that move",
+      },
+      {
+        title: "2D/3D animation",
+        description: "Characters, objects and scenes brought to life",
+      },
+      {
+        title: "Storyboarding",
+        description: "The story planned frame by frame",
+      },
+      {
+        title: "Custom illustration",
+        description: "Artwork made for your brand",
+      },
+      {
+        title: "Editorial & commercial art",
+        description: "Images for publications and campaigns",
+      },
+      {
+        title: "Title sequences",
+        description: "Openings that set the tone",
+      },
+      {
+        title: "Kinetic design",
+        description: "Type and shape in motion",
+      },
+    ],
+  },
+  {
+    id: "storytelling",
+    title: "Storytelling",
+    items: [
+      {
+        title: "Brand storytelling",
+        description: "The narrative behind your brand",
+      },
+      {
+        title: "Narrative development",
+        description: "A clear arc for what you want to say",
+      },
+      {
+        title: "Verbal identity",
+        description: "The language that sounds like you",
+      },
+      {
+        title: "Brand voice",
+        description: "One tone across every channel",
+      },
+      {
+        title: "Editorial content",
+        description: "Articles and features worth reading",
+      },
+      {
+        title: "Campaign concepts",
+        description: "One big idea to build a campaign on",
+      },
+      {
+        title: "Executive storytelling",
+        description: "Helping leaders tell their story",
+      },
+      {
+        title: "Corporate communications",
+        description: "Clear messages for staff and stakeholders",
+      },
+      {
+        title: "Thought leadership",
+        description: "Ideas that earn attention in your field",
+      },
+      {
+        title: "Content creation",
+        description: "Content made for where people are",
+      },
+      {
+        title: "PR",
+        description: "Getting your story into the media",
+      },
+    ],
+  },
+  {
+    id: "production",
+    title: "Production",
+    items: [
+      {
+        title: "Strategy & management",
+        description:
+          "Strategy, design, production and management, from first idea to event day",
+      },
+      {
+        title: "Brand experiences",
+        description: "Product launches, pop-ups and brand activations",
+      },
+      {
+        title: "Exhibitions & trade shows",
+        description:
+          "Spaces and stands that show your work and draw people in",
+      },
+      {
+        title: "Conferences & gatherings",
+        description: "Conferences, AGMs and town halls",
+      },
+      {
+        title: "Workshops & retreats",
+        description: "Workshops, offsites and retreats",
+      },
+      {
+        title: "Celebrations & culture",
+        description:
+          "End-of-year parties, milestones, team experiences, staff celebrations and culture events",
+      },
+    ],
+  },
+];
+
+// Kept for backward compatibility if any legacy component imports `services`.
 export type Service = {
-  /** Figma `characters` value — displayed uppercase via CSS. */
   title: string;
-  /** Figma `characters` value — rendered with whitespace-pre-wrap. */
   body: string;
-  /**
-   * Production's body is 25px in Figma while the other cards are 28.96px —
-   * reproduced exactly (it is also a verbatim copy of Visual Language's body,
-   * a likely Figma placeholder). See the handoff notes.
-   */
   small?: boolean;
 };
 
-/** Grid fill order (row-major): label, then these five cards. */
-export const services: Service[] = [
-  {
-    title: "Brand Systems",
-    body: "Brand strategy, \nVisual identity & systems, \nWeb design & development, Product (app) design, \nUIUX",
-  },
-  {
-    title: "Visual Language",
-    body: "Typeface design, \nCustom fonts,\nTypographic systems, Experimental typography, Cultural type research.",
-  },
-  {
-    title: "MOTION VISUALS",
-    body: "Motion graphics \n2D/3D animation Storyboarding \nCustom illustration  Editorial & commercial art\nTitle sequences \nkinetic design.",
-  },
-  {
-    title: "Storytelling ",
-    body: "Brand storytelling\nNarrative development  Verbal identity\nBrand voice \nEditorial content \nCampaign concepts Executive storytelling \nCorporate communications Thought leadership Content Creation \n",
-  },
-  {
-    title: "Production",
-    body: "Typeface design, \nCustom fonts,\nTypographic systems, Experimental typography, Cultural type research.",
-    small: true,
-  },
-];
+export const services: Service[] = disciplines.map((d) => ({
+  title: d.title,
+  body: d.items.map((item) => item.title).join("\n"),
+}));

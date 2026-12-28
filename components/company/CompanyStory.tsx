@@ -1,29 +1,25 @@
-import { Container } from "@/components/ui/Container";
-import { storyParagraphs } from "@/lib/company";
+import { companyHeadline, storyParagraphs } from "@/lib/company";
 
 export function CompanyStory() {
   return (
-    <section className="pt-[clamp(16px,1.27vw,22px)]">
-      <Container className="px-[clamp(20px,3.24vw,56px)]">
-        <div className="grid grid-cols-1 gap-y-[clamp(24px,1.85vw,32px)] lg:grid-cols-[36%_1fr]">
-          {/* 127:4688 "Our story" — Inter Regular 99.54px, #9d9d9d (exact Figma hex), uppercase */}
-          <h1 className="whitespace-pre-line font-body text-section font-normal uppercase text-[#9d9d9d]">
-            {"Our\nstory"}
-          </h1>
+    <section className="px-[clamp(20px,3.7vw,64px)] pt-12 pb-6">
+      <h1 className="m-0 font-display text-[clamp(42px,8vw,136px)] leading-[1.06] font-bold text-paper">
+        {companyHeadline[0]}
+        <br />
+        {companyHeadline[1]}
+      </h1>
 
-          {/* 127:4671 — three paragraphs, Inter Bold 25px, #ffffff */}
-          <div className="max-w-[929px] space-y-[clamp(20px,1.9vw,33px)]">
-            {storyParagraphs.map((paragraph) => (
-              <p
-                key={paragraph}
-                className="font-body text-story font-bold text-paper"
-              >
-                {paragraph}
-              </p>
-            ))}
-          </div>
+      <div className="mt-14 grid grid-cols-1 gap-x-16 gap-y-8 md:grid-cols-[1fr_1.6fr]">
+        <h2 className="m-0 font-display text-[clamp(34px,5vw,72px)] leading-[1.1] font-bold text-paper">
+          Our story
+        </h2>
+
+        <div className="space-y-5 font-body text-[clamp(16px,1.2vw,19px)] leading-[1.6] text-[#e5e5e5]">
+          {storyParagraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
         </div>
-      </Container>
+      </div>
     </section>
   );
 }

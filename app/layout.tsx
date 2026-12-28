@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { Amaranth, Inter } from "next/font/google";
 import "./globals.css";
 
-/* Exact families/weights from Figma: Amaranth Bold 700; Inter Regular 400 / Medium 500 / Bold 700 */
+/* Amaranth 400/700 (with italic 700 for display accents); Inter variable */
 const amaranth = Amaranth({
-  weight: "700",
+  weight: ["400", "700"],
+  style: ["normal", "italic"],
   subsets: ["latin"],
   variable: "--font-amaranth",
   display: "swap",
@@ -20,18 +21,19 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Insightfull Creative",
-  description:
-    "Insightfull Creative — branding, web design, event design & production.",
+  title: "Insightfull Creative Company",
+  description: "Insightfull Creative Company: shaping culture globally.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${amaranth.variable} ${inter.variable} h-full antialiased`}
+      className={`${amaranth.variable} ${inter.variable} h-full scroll-smooth antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body id="top" className="min-h-full flex flex-col">
+        {children}
+      </body>
     </html>
   );
 }

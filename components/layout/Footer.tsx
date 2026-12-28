@@ -1,46 +1,94 @@
-import Image from "next/image";
-import { Container } from "@/components/ui/Container";
+import Link from "next/link";
 
-/** Figma 127:4152 / 127:4153 — text boxes 208px and 172px wide, gap 42. */
-const socials = [
-  { label: "Instagram", href: "#", width: "clamp(133px, 12.04vw, 208px)" },
-  { label: "Linkedin", href: "#", width: "clamp(100px, 9.9537vw, 172px)" },
+const pageLinks = [
+  { label: "Home", href: "/" },
+  { label: "Work", href: "/work" },
+  { label: "Company", href: "/company" },
+  { label: "Contact", href: "/contact" },
+];
+
+const serviceLinks = [
+  "Brand systems",
+  "Visual language",
+  "Motion visuals",
+  "Storytelling",
+  "Production",
 ];
 
 export function Footer() {
   return (
-    <footer className="pb-[clamp(32px,4.5718vw,79px)]">
-      {/* Figma footer gutters: 64 left / 42 right */}
-      <Container className="pl-[clamp(20px,3.7vw,64px)] pr-[clamp(20px,2.4306vw,42px)]">
-        <ul className="flex flex-wrap items-center gap-[clamp(16px,2.4306vw,42px)]">
-          {socials.map((social) => (
-            <li key={social.label}>
-              <a
-                href={social.href}
-                style={{ width: social.width }}
-                className="block font-display text-title uppercase text-paper transition-opacity duration-300 hover:opacity-70"
-              >
-                {social.label}
-              </a>
-            </li>
+    <footer className="mt-auto border-t border-[#333] px-[clamp(20px,3.7vw,64px)] pt-20 pb-8">
+      <p className="m-0 font-body text-base text-[#8c8c8c]">
+        Have a project in mind?
+      </p>
+      <Link
+        href="/contact"
+        className="block font-display text-[clamp(64px,13vw,220px)] leading-[1.05] font-bold italic text-paper transition-opacity hover:opacity-85 hover:underline"
+      >
+        Let’s talk.
+      </Link>
+
+      <div className="my-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <p className="mb-2 font-body text-sm text-[#8c8c8c]">New business</p>
+          <a
+            href="mailto:ola@insightfull.company"
+            className="my-1.5 block font-display text-[22px] leading-[1.2] font-bold break-words text-paper hover:underline"
+          >
+            ola@insightfull.company
+          </a>
+          <a
+            href="tel:+2348036614674"
+            className="my-1.5 block font-display text-[22px] leading-[1.2] font-bold text-paper hover:underline"
+          >
+            +2348036614674
+          </a>
+        </div>
+
+        <div>
+          <p className="mb-2 font-body text-sm text-[#8c8c8c]">Pages</p>
+          {pageLinks.map((link) => (
+            <Link
+              key={link.label}
+              href={link.href}
+              className="my-1.5 block font-display text-[22px] leading-[1.2] font-bold text-paper hover:underline"
+            >
+              {link.label}
+            </Link>
           ))}
-        </ul>
+        </div>
 
-        {/* 127:4154 — full-width INSIGHTFULL wordmark */}
-        <Image
-          src="/images/insightfull-wordmark.svg"
-          alt="Insightfull"
-          width={1622}
-          height={263.4162}
-          unoptimized
-          className="mt-[clamp(24px,3.2292vw,55.8px)] h-auto w-full"
-        />
+        <div>
+          <p className="mb-2 font-body text-sm text-[#8c8c8c]">Services</p>
+          {serviceLinks.map((service) => (
+            <Link
+              key={service}
+              href="/company#services"
+              className="my-1.5 block font-display text-[22px] leading-[1.2] font-bold text-paper hover:underline"
+            >
+              {service}
+            </Link>
+          ))}
+        </div>
 
-        {/* 127:4151 — Inter Bold 23.791px, #4e4e4e, right-aligned */}
-        <p className="mt-[clamp(-25.2px,-1.4583vw,-6px)] text-right font-body text-label capitalize tracking-[-0.04em] text-muted">
-          © 2017 – 2026 Insightfull Creative Company
-        </p>
-      </Container>
+        <div>
+          <p className="mb-2 font-body text-sm text-[#8c8c8c]">Follow</p>
+          <span className="my-1.5 block font-display text-[22px] leading-[1.2] font-bold text-paper">
+            Instagram
+          </span>
+          <span className="my-1.5 block font-display text-[22px] leading-[1.2] font-bold text-paper">
+            LinkedIn
+          </span>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#333] pt-6 font-body text-sm text-[#888]">
+        <span>© 2017–2027 Insightfull Creative Company</span>
+        <span>Lagos, Nigeria · 6.45° N, 3.39° E</span>
+        <a href="#top" className="text-[#aaa] hover:text-paper hover:underline">
+          Back to top ↑
+        </a>
+      </div>
     </footer>
   );
 }
