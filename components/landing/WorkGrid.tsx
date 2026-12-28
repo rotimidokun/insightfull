@@ -1,21 +1,45 @@
-import { Container } from "@/components/ui/Container";
+import Link from "next/link";
 import { WorkCard } from "@/components/landing/WorkCard";
 import { works } from "@/lib/works";
 
-export function WorkGrid() {
+export function WorkGrid({
+  featuredOnly = true,
+  heading = "Selected work",
+}: {
+  featuredOnly?: boolean;
+  heading?: string;
+}) {
+  const items = featuredOnly ? works.filter((w) => w.featured) : works;
+
   return (
     <section
-      aria-label="Selected work"
-      className="mt-[clamp(24px,2.4884vw,43px)] mb-[clamp(80px,18.3449vw,317px)]"
+      aria-label={heading}
+      className="px-[clamp(20px,3.7vw,64px)] py-16"
     >
-      {/* Figma grid: 2 columns of 783px, gap 32x67, gutters 60 left / 70 right */}
-      <Container className="pl-gutter pr-[clamp(20px,4.0509vw,70px)]">
-        <ul className="grid grid-cols-1 gap-x-grid-x gap-y-grid-y lg:grid-cols-2">
-          {works.map((work, index) => (
-            <WorkCard key={work.slug} work={work} priority={index === 0} />
-          ))}
-        </ul>
-      </Container>
+      <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+        <h2 className="m-0 font-display text-[clamp(34px,5vw,72px)] leading-[1.1] font-bold text-paper">
+          {heading}
+        </h2>
+        {featuredOnly && (
+          <Link
+            href="/work"
+            className="font-display text-lg text-[#8c8c8c] transition-colors hover:text-paper hover:underline"
+          >
+            View all {works.length} projects →
+          </Link>
+        )}
+      </div>
+
+      <ul className="grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2">
+        {items.map((work, index) => (
+          <WorkCard
+            key={work.slug}
+            work={work}
+            priority={index < 2}
+            grayscale={featuredOnly}
+          />
+        ))}
+      </ul>
     </section>
   );
 }

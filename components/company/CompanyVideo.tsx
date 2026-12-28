@@ -1,27 +1,39 @@
-/**
- * Full-width white rectangle — Figma 127:4692 "Frame 102": 1720x674, #ffffff,
- * clipsContent. The rectangle keeps its fixed Figma size; the projects motion
- * reel is embedded inside it (object-cover, clipped by the rectangle).
- * Sits 120px below the story text and 123px above the services (fills the
- * 917px gap exactly).
- */
+"use client";
+
+import { useEffect, useRef } from "react";
+
 export function CompanyVideo() {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      video.autoplay = false;
+      video.pause();
+      video.controls = true;
+    }
+  }, []);
+
   return (
     <section
-      aria-label="Projects motion reel"
-      className="mt-[clamp(48px,6.95vw,120px)] w-full"
+      aria-label="Showreel of Insightfull work"
+      className="px-[clamp(20px,3.7vw,64px)] pt-8 pb-12"
     >
-      <div className="mx-auto aspect-[1720/674] w-full max-w-[1720px] overflow-hidden bg-white">
-        <video
-          src="/Insightfull_projects_motion.MP4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          className="h-full w-full object-cover"
-        />
-      </div>
+      <video
+        ref={videoRef}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        poster="/videos/showreel-poster.jpg"
+        width={1276}
+        height={720}
+        className="block aspect-[1276/720] h-auto w-full bg-[#2c2a2e] object-cover"
+      >
+        <source src="/videos/showreel.mp4" type="video/mp4" />
+      </video>
     </section>
   );
 }

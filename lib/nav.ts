@@ -1,14 +1,14 @@
 export type NavLink = {
-  /** Figma `characters` value — displayed uppercase via CSS. */
+  /** Displayed uppercase via CSS. */
   label: string;
   href: string;
-  /** Fixed text-box width from Figma (autoLayout children), fluid via clamp. */
+  /** Fixed text-box width from design system, fluid via clamp. */
   width: string;
   /** Path prefixes where this link counts as the active page. */
   activeMatch: string[];
 };
 
-/** True when `pathname` belongs to the link's section (e.g. Work covers / and /work/*). */
+/** True when `pathname` belongs to the link's section (e.g. Work covers /work and /work/*). */
 export function isNavActive(link: NavLink, pathname: string): boolean {
   return link.activeMatch.some(
     (prefix) =>
@@ -17,8 +17,8 @@ export function isNavActive(link: NavLink, pathname: string): boolean {
 }
 
 /**
- * Nav link boxes from Figma (gap 49): Company 191px, Work 122px, contact 155px
- * at 1728px. Active state is derived from the pathname (see isNavActive).
+ * Main navigation links: Company, Work, Contact.
+ * Active state is derived from the pathname (see isNavActive).
  */
 export const navLinks: NavLink[] = [
   {
@@ -29,12 +29,12 @@ export const navLinks: NavLink[] = [
   },
   {
     label: "Work",
-    href: "/",
+    href: "/work",
     width: "clamp(73px, 7.0602vw, 122px)",
-    activeMatch: ["/", "/work"],
+    activeMatch: ["/work"],
   },
   {
-    label: "contact",
+    label: "Contact",
     href: "/contact",
     width: "clamp(92px, 8.9699vw, 155px)",
     activeMatch: ["/contact"],
